@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main wrapper holding the entire layout -->
+    <div class="container">
+        <!-- Left side: Food menu area -->
+        <div class="menu-section">
+            <!-- Header for the menu and search bar -->
+            <div class="menu-header">
+                <h2 class="section-title">Menu</h2>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search matcha..." onkeyup="filterMenu()">
+                    <button class="btn-primary" onclick="filterMenu()">Search</button>
+                </div>
+            </div>
+            <!-- Grid container for all the food item cards -->
+            <div class="menu-grid" id="menu-grid">
+                
+                <div class="card">
+                    <img src="https://vancouverwithlove.com/wp-content/uploads/2025/03/iced-matcha-latte-11.jpg" alt="Iced Matcha Latte">
+                    <div class="card-body">
+                        <h3>Iced Matcha Latte</h3>
+                        <p class="price">325.00 PHP</p>
+                        <input type="number" id="qty-IcedMatchaLatte" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Iced Matcha Latte', 325)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://fullofplants.com/wp-content/uploads/2022/01/vegan-matcha-nama-white-chocolate-mochi-dairy-free-tender-japanese-inspired-dairy-free-thumb.jpg" alt="Matcha Mochi">
+                    <div class="card-body">
+                        <h3>Matcha Mochi</h3>
+                        <p class="price">200.00 PHP</p>
+                        <input type="number" id="qty-MatchaMochi" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Matcha Mochi', 200)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://sumatocoffee.com/cdn/shop/articles/espresso_d93cf1fb-0d4d-4da2-877f-c8226560ea4a.png?v=1758145494&width=640" alt="Espresso">
+                    <div class="card-body">
+                        <h3>Espresso</h3>
+                        <p class="price">175.00 PHP</p>
+                        <input type="number" id="qty-Espresso" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Espresso', 175)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://cooponline.vn/tin-tuc/wp-content/uploads/2025/10/matcha-latte-cach-pha-chuan-vi-nhat-danh-tan-con-buon-ngu-480x270.png" alt="Hot Matcha">
+                    <div class="card-body">
+                        <h3>Hot Matcha</h3>
+                        <p class="price">275.00 PHP</p>
+                        <input type="number" id="qty-HotMatcha" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Hot Matcha', 275)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://www.leckerschmecker.me/wp-content/uploads/sites/6/2025/06/matcha-frappuccino-ls.jpg" alt="Matcha Frappe">
+                    <div class="card-body">
+                        <h3>Matcha Frappe</h3>
+                        <p class="price">300.00 PHP</p>
+                        <input type="number" id="qty-MatchaFrappe" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Matcha Frappe', 300)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://jajabakes.com/wp-content/uploads/2025/07/black-sugar-hojicha-latte-7.jpg" alt="Hojicha Latte">
+                    <div class="card-body">
+                        <h3>Hojicha Latte</h3>
+                        <p class="price">287.50 PHP</p>
+                        <input type="number" id="qty-HojichaLatte" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Hojicha Latte', 287.5)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://stufftobake.com/wp-content/uploads/2025/10/Crinkle-Top-Matcha-Brownie.webp" alt="Matcha Brownie">
+                    <div class="card-body">
+                        <h3>Matcha Brownie</h3>
+                        <p class="price">225.00 PHP</p>
+                        <input type="number" id="qty-MatchaBrownie" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Matcha Brownie', 225)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://www.nikonekomatcha.com/wp-content/uploads/2021/10/yuzu-04.jpg" alt="Yuzu Matcha Fizz">
+                    <div class="card-body">
+                        <h3>Yuzu Matcha Fizz</h3>
+                        <p class="price">312.50 PHP</p>
+                        <input type="number" id="qty-YuzuMatchaFizz" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Yuzu Matcha Fizz', 312.5)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://www.siftandsimmer.com/wp-content/uploads/2024/06/IMG_3139-featured.jpg" alt="Strawberry Matcha Latte">
+                    <div class="card-body">
+                        <h3>Strawberry Matcha Latte</h3>
+                        <p class="price">337.50 PHP</p>
+                        <input type="number" id="qty-StrawberryMatchaLatte" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Strawberry Matcha Latte', 337.5)">Add to order</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t39.30808-6/493924745_122242700594209529_7783189068063679508_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH5RqeeOEi4K9e8lmYmKAtgFOpHcGamzFkU6kdwZqbMWZVKlnaYj3JOG8YQRb_-wInuOzUqEwQz7pgqwV7WjQlf&_nc_ohc=gZpop4D2q3sQ7kNvwE2hzKx&_nc_oc=Adp2NIbWa7A0YISjcwiQNHcUsApu9a2wtba3Ptx2T55G_8ZWdWWqD9wepFnjkrhN0IeDRUZH6Q0K0ofmX8Hm7zs5&_nc_zt=23&_nc_ht=scontent.fmnl4-1.fna&_nc_gid=TJ8fqDrIguCW9K9WFhGkNw&_nc_ss=7b2a8&oh=00_Af45bNici2RjegdLb53W3GZk7vQI3m3jzhgweoIciq5mOw&oe=6A158673" alt="Matcha Soft Serve">
+                    <div class="card-body">
+                        <h3>Matcha Soft Serve</h3>
+                        <p class="price">250.00 PHP</p>
+                        <input type="number" id="qty-MatchaSoftServe" value="1" min="1">
+                        <button class="btn-primary" onclick="addToOrder('Matcha Soft Serve', 250)">Add to order</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Right side: Ordered items and payment panel -->
+        <div class="order-section">
+            <h2 class="section-title">Ordered Items</h2>
+            
+            <!-- List where added items will appear -->
+            <div id="order-list">
+                </div>
+
+            <!-- Bottom area for calculating total and paying -->
+            <div class="payment-area">
+                <h2 class="total-text">Total: <span id="total-amount">0</span> PHP</h2>
+                <!-- Input for customer's cash and the pay button -->
+                <div class="payment-controls">
+                    <input type="number" id="payment-input" placeholder="Enter the amount here" min="0">
+                    <button class="btn-success" onclick="processPayment()">Pay!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden popup window for receipts and error messages -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div id="custom-modal" class="modal">
+            <h2 id="modal-title">Notification</h2>
+            <div id="modal-body" class="modal-body"></div>
+            <button class="btn-primary modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
